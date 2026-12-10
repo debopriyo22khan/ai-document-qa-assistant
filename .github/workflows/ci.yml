@@ -24,7 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run typecheck
+      - run: npm run typecheck  # next typegen creates the route types tsc needs
       - name: Unit tests with coverage (fake embedder and LLM, no API key)
         run: npx vitest run --coverage
       - name: Production build (no key, so the index step is skipped)
