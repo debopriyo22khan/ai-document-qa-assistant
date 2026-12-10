@@ -1,0 +1,27 @@
+{
+  "description": "Curated questions for the default documents. 'answer' items must be answered from the expected file with a citation and contain at least one of the keywords; 'idk' items must get the I-don't-know fallback. Edit this when you change the documents.",
+  "questions": [
+    { "id": "jwt", "expect": "answer", "question": "How does JWT authentication work in the Social Media API?", "source": "social-media-api", "keywords": ["bearer", "hs256", "get_current_user", "signature"] },
+    { "id": "one-vote", "expect": "answer", "question": "How does the Social Media API make sure a user can vote only once on a post?", "source": "social-media-api", "keywords": ["composite"] },
+    { "id": "zero-votes", "expect": "answer", "question": "Why is a LEFT JOIN used to count votes?", "source": "social-media-api", "keywords": ["zero votes", "zero"] },
+    { "id": "test-count", "expect": "answer", "question": "How many tests does the Social Media API have and what is the coverage?", "source": "social-media-api", "keywords": ["45"] },
+    { "id": "ci-stages", "expect": "answer", "question": "What jobs run in the Social Media API CI/CD pipeline?", "source": "social-media-api", "keywords": ["build", "deploy"] },
+    { "id": "deploy-skip", "expect": "answer", "question": "What happens to the deploy job before the EC2 secrets are added?", "source": "social-media-api", "keywords": ["skip"] },
+    { "id": "pagination", "expect": "answer", "question": "Which query parameters does the posts list support for search and pagination?", "source": "social-media-api", "keywords": ["limit", "skip"] },
+    { "id": "edit-others", "expect": "answer", "question": "What status code is returned when a user tries to edit someone else's post?", "source": "social-media-api", "keywords": ["403"] },
+    { "id": "404-not-403", "expect": "answer", "question": "Why does the job tracker return 404 instead of 403 for another user's application?", "source": "job-tracker", "keywords": ["leak", "exists"] },
+    { "id": "patch", "expect": "answer", "question": "Why does the job tracker use PATCH for status changes?", "source": "job-tracker", "keywords": ["exclude_unset", "one field", "only"] },
+    { "id": "statuses", "expect": "answer", "question": "What statuses can a job application have?", "source": "job-tracker", "keywords": ["wishlist", "interview", "offer"] },
+    { "id": "search-safe", "expect": "answer", "question": "How is the job tracker search protected against % and _ wildcards?", "source": "job-tracker", "keywords": ["autoescape", "escape"] },
+    { "id": "pytest-vs-playwright", "expect": "answer", "question": "How do the pytest tests differ from the Playwright tests in the job tracker?", "source": "job-tracker", "keywords": ["browser"] },
+    { "id": "template", "expect": "answer", "question": "What template was the job application tracker built on?", "source": "job-tracker", "keywords": ["full stack fastapi template"] },
+    { "id": "debounce", "expect": "answer", "question": "How long is the search debounce in the job tracker?", "source": "job-tracker", "keywords": ["300"] },
+
+    { "id": "oos-capital", "expect": "idk", "question": "What is the capital of Australia?" },
+    { "id": "oos-recipe", "expect": "idk", "question": "Give me a recipe for chocolate chip cookies." },
+    { "id": "oos-football", "expect": "idk", "question": "Who won the 2022 FIFA World Cup?" },
+    { "id": "near-aws-bill", "expect": "idk", "question": "How much does the Social Media API cost per month on AWS in rupees?" },
+    { "id": "near-kubernetes", "expect": "idk", "question": "Which Kubernetes version does the job tracker run on?" },
+    { "id": "near-mobile", "expect": "idk", "question": "Which app stores is the job tracker's iOS app published on?" }
+  ]
+}
