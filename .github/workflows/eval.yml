@@ -1,0 +1,40 @@
+name: Answer-quality eval (OpenAI)
+
+# Runs the curated question set against the real models. Manual only, because it
+# calls the OpenAI API (a few cents per run). Needs the OPENAI_API_KEY repository secret.
+on:
+  workflow_dispatch:
+    inputs:
+      min_pass_rate:
+        description: Fail the run below this pass rate (0 to 1)
+        default: "0.8"
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      EVAL_MIN_PASS_RATE: ${{ inputs.min_pass_rate }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the secret is set
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::Add OPENAI_API_KEY under Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+      - run: npm run ingest
+      - run: npm run eval
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/
